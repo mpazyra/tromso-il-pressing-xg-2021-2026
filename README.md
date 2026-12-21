@@ -2,6 +2,8 @@
 
 End-to-end football analytics & Business Intelligence project profiling Tromsø IL's ball recoveries, expected goals (xG), and expected goals conceded (xGA) in Eliteserien using Python, SQL Server, and Power BI.
 
+**Personal & portfolio use only.** Independent sports analytics project; no raw source datasets are redistributed in this repository, and the project is not affiliated with, endorsed by, or licensed from third-party data providers.
+
 ## Overview
 
 The analysis starts in 2021 as Tromsø IL's first season back in Eliteserien after promotion, establishing a post-promotion baseline and tracking league-relative scaling and exploratory correlations through 2026.
