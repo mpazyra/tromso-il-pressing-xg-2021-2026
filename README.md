@@ -1,6 +1,6 @@
 # Tromsø IL Ball Recoveries & xG Analysis (Eliteserien, 2021–2026)
 
-End-to-end football analytics & Business Intelligence project profiling Tromsø IL's ball recoveries, expected goals (xG), goals, and expected goals conceded (xGA) in Eliteserien using Python, SQL Server, and Power BI.
+End-to-end football analytics & Business Intelligence project profiling Tromsø IL's ball recoveries, expected goals (xG), and expected goals conceded (xGA) in Eliteserien using Python, SQL Server, and Power BI.
 
 ## Overview
 
@@ -14,12 +14,12 @@ The project focuses on three core analytical questions:
 ### Scope & Metrics Covered
 - **Competition:** Norwegian Eliteserien (16 clubs per season).
 - **Seasons in dataset:** 2021–2026 (baseline anchored at Tromsø IL's 2021 post-promotion return).
-- **Metrics analyzed (5):**
+- **Reported metrics (4):**
   - `xg` (expected goals / `xG For`)
-  - `goals` (goals scored)
   - `xg_conceded` (expected goals conceded / `xG Against`; ranked ascending so lower is better)
   - `poss_won_final_3rd_per_match` (final-third possession recoveries per match)
   - `poss_won_midfield` (midfield possession recoveries)
+- **Note on raw ingestion:** Goals are retained in the raw Python table for completeness, but the final report and correlation analysis focus strictly on xG metrics and ball recoveries.
 
 ## Repository Structure
 
@@ -38,7 +38,7 @@ The project focuses on three core analytical questions:
 1. **Table Construction (`python/build_tromso_eliteserien_data.py`)**
    - Merges season attacking/defensive rows (`season`, `xg_rank`, `team_name`, `xg`, `goals`, `xg_conceded`) with pressing data (`poss_won_final_3rd_per_match`, `poss_won_midfield`), derives explicit availability flags (`has_pressing_metrics`, `has_xg_conceded_metrics`), and enforces zero-filled BI-safe outputs.
 2. **Season Scaling (`build_season_scales`)**
-   - Melts the five metrics into long format and computes per-season league summary statistics (`min`, `max`, `mean`, `median`, `stddev`), `league_rank`, `league_percentile`, `min_max_scale`, `diff_vs_league_mean`, `ratio_to_league_mean`, and `z_score_season`.
+   - Melts the tracked metrics into long format and computes per-season league summary statistics (`min`, `max`, `mean`, `median`, `stddev`), `league_rank`, `league_percentile`, `min_max_scale`, `diff_vs_league_mean`, `ratio_to_league_mean`, and `z_score_season`.
 3. **CSV Exports**
    - Writes `eliteserien_season_xg_goals.csv`, `eliteserien_season_scales.csv`, and `tromso_xg_goals_season_scale.csv` to the configured output directory (`TROMSO_OUTPUT_DIR` or `data/processed`).
 4. **SQL Server Schema, View & Verification (`sql/`)**
