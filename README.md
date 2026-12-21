@@ -1,24 +1,23 @@
-# Tromsø IL Pressing & xG Analysis (Eliteserien, 2021–2026)
+# Tromsø IL Ball Recoveries & xG Analysis (Eliteserien, 2021–2026)
 
-
-End-to-end football analytics & Business Intelligence project profiling Tromsø IL's pressing, expected goals (xG), goals, and expected goals conceded (xGA) in Eliteserien using Python, SQL Server, and Power BI.
+End-to-end football analytics & Business Intelligence project profiling Tromsø IL's ball recoveries, expected goals (xG), goals, and expected goals conceded (xGA) in Eliteserien using Python, SQL Server, and Power BI.
 
 ## Overview
 
-The analysis starts in 2021 as Tromsø IL's first season back in Eliteserien after promotion, establishing a post-promotion baseline and tracking league-relative scaling through 2026.
+The analysis starts in 2021 as Tromsø IL's first season back in Eliteserien after promotion, establishing a post-promotion baseline and tracking league-relative scaling and exploratory correlations through 2026.
 
 The project focuses on three core analytical questions:
-1. **How does Tromsø IL's attacking output (xG, goals) compare against the rest of Eliteserien each season?**
-2. **How strong is Tromsø IL's defensive profile (xG conceded) relative to league norms and Z-scores?**
-3. **How do final-third recoveries and midfield possessions scale across seasons?**
+1. **How does Tromsø IL's attacking and defensive xG profile evolve across seasons?** (`xG For` vs. `xG Against` and seasonal `xG Difference`).
+2. **How do final-third and midfield recoveries compare against Eliteserien averages?** (Per-match levels and percentage deviations from seasonal league norms).
+3. **Are season-level ball recoveries associated with xG For or xG Against?** (Exploratory Pearson correlations and $R^2$ across $n = 6$ seasons).
 
 ### Scope & Metrics Covered
-- **Competition:** Eliteserien (16 clubs per season).
+- **Competition:** Norwegian Eliteserien (16 clubs per season).
 - **Seasons in dataset:** 2021–2026 (baseline anchored at Tromsø IL's 2021 post-promotion return).
 - **Metrics analyzed (5):**
-  - `xg` (expected goals)
+  - `xg` (expected goals / `xG For`)
   - `goals` (goals scored)
-  - `xg_conceded` (expected goals conceded; ranked ascending so lower is better)
+  - `xg_conceded` (expected goals conceded / `xG Against`; ranked ascending so lower is better)
   - `poss_won_final_3rd_per_match` (final-third possession recoveries per match)
   - `poss_won_midfield` (midfield possession recoveries)
 
@@ -28,6 +27,10 @@ The project focuses on three core analytical questions:
 - `sql/01_create_tables.sql`
 - `sql/02_vw_tromso_xg_goals_season_scale.sql`
 - `sql/03_verify_tromso_tables.sql`
+- `slide_01_tromso_overview.png`
+- `slide_02_xg_performance.png`
+- `slide_03_ball_recoveries.png`
+- `slide_04_recoveries_vs_xg.png`
 - `README.md`
 
 ## Pipeline & Methodology
@@ -43,19 +46,21 @@ The project focuses on three core analytical questions:
 
 ## Report Slides
 
-Exported Power BI report screenshots (replace/add PNG files once finalized so the embedded links render on GitHub):
-
-- **`slide_01_tromso_overview.png` — Post-Promotion Trajectory & KPIs:** Executive summary anchoring the 2021–2026 timeline, headline league ranks, and season-over-season shifts in `xg`, `goals`, and `xg_conceded`.
+- **`slide_01_tromso_overview.png` — Title, Scope & Research Objectives:** Introduces the 2021–2026 Eliteserien study anchored on Tromsø IL's post-promotion return, outlining the three core objectives (attacking xG, defensive xG conceded, and seasonal evolution of ball recoveries) alongside FotMob attribution.
 
   ![Tromsø IL Overview](slide_01_tromso_overview.png)
 
-- **`slide_02_xg_vs_xga_scaling.png` — Attacking vs. Defensive League Scaling:** Season-by-season comparison of Tromsø IL against Eliteserien averages and min–max ranges, highlighting finishing variance (`goals` vs. `xg`) and defensive resilience (`xg_conceded`, where lower is better).
+- **`slide_02_xg_performance.png` — xG For vs. xG Against & Seasonal Balance:** Pairs the multi-season `xG For` vs. `xG Against` trendlines with `xG Difference` bars, highlighting attacking growth peaking in 2025–2026, defensive volatility (worst balance in 2024), and the strongest differential in 2025 (~+20 xG).
 
-  ![xG vs xGA Scaling](slide_02_xg_vs_xga_scaling.png)
+  ![xG Performance](slide_02_xg_performance.png)
 
-- **`slide_03_pressing_and_turnovers.png` — Pressing Intensity & Z-Score Profile:** Tracks `poss_won_final_3rd_per_match` and `poss_won_midfield` alongside `z_score_season` and `league_percentile` to show whether high turnovers consistently translated into better territorial control.
+- **`slide_03_ball_recoveries.png` — Ball Recovery Trends vs. League Benchmarks:** Compares Tromsø IL's final-third and midfield recoveries per match against seasonal Eliteserien averages and shows percentage deviations, noting consistent final-third superiority (peaking relatively in 2024) and a rebound above average in both zones from 2024 onward.
 
-  ![Pressing and Turnovers](slide_03_pressing_and_turnovers.png)
+  ![Ball Recoveries](slide_03_ball_recoveries.png)
+
+- **`slide_04_recoveries_vs_xg.png` — Exploratory Correlations & Limitations:** Displays four scatter/trend panels with Pearson $r$ and $R^2$ across six seasons ($n = 6$), showing negative associations with `xG For` (strongest for final-third recoveries: $r = -0.71$, $R^2 = 0.51$; midfield: $r = -0.59$, $R^2 = 0.35$) and weaker links to `xG Against` (final-third: $r = -0.44$, $R^2 = 0.19$; midfield: $r = -0.05$, $R^2 = 0.00$), with explicit caveats on sample size and confounding controls.
+
+  ![Recoveries vs xG](slide_04_recoveries_vs_xg.png)
 
 ## Data Attribution & Notes
 
